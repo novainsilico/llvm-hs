@@ -39,6 +39,7 @@ import Data.String
 import Data.Map.Strict(Map)
 import qualified Data.Map.Strict as M
 import GHC.Stack
+import Control.Monad.Fix (MonadFix)
 
 import LLVM.AST
 

@@ -28,6 +28,8 @@ import Control.Monad.RWS.Strict as Strict
 import qualified Control.Monad.State.Strict as Strict
 import Control.Monad.State.Lazy
 import Control.Monad.Trans.Maybe
+import Control.Monad.Fix (MonadFix)
+import Control.Monad (MonadPlus, forM)
 #if !(MIN_VERSION_mtl(2,2,2))
 import Control.Monad.Trans.Identity
 #endif
