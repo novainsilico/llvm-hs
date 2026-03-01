@@ -13,6 +13,7 @@ import Distribution.Simple.Program
 import Distribution.Simple.Setup hiding (Flag)
 import Distribution.System
 import System.Environment
+import Data.String (fromString)
 
 #ifdef MIN_VERSION_Cabal
 #if MIN_VERSION_Cabal(2,0,0)
@@ -156,8 +157,8 @@ main = do
               }
            }
           configFlags' = confFlags {
-            configExtraLibDirs = libDirs ++ configExtraLibDirs confFlags,
-            configExtraIncludeDirs = includeDirs ++ configExtraIncludeDirs confFlags
+            configExtraLibDirs = configExtraLibDirs confFlags,
+            configExtraIncludeDirs = configExtraIncludeDirs confFlags
            }
       addLLVMToLdLibraryPath configFlags'
       confHook simpleUserHooks (genericPackageDescription', hookedBuildInfo) configFlags',
@@ -185,13 +186,13 @@ main = do
               where origHsc buildInfo' =
                       fromMaybe
                         ppHsc2hs
-                        (lookup "hsc" origHookedPreprocessors)
+                        (lookup (fromString "hsc") origHookedPreprocessors)
                         buildInfo'
                         localBuildInfo
 #ifdef MIN_VERSION_Cabal_2_0_0
                         componentLocalBuildInfo
 #endif
-      in [("hsc", newHsc)] ++ origHookedPreprocessors,
+      in [(fromString "hsc", newHsc)] ++ origHookedPreprocessors,
 
     buildHook = \packageDesc localBuildInfo userHooks buildFlags ->
       do addLLVMToLdLibraryPath (configFlags localBuildInfo)
