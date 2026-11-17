@@ -30,7 +30,7 @@ foreignDecl cName hName argTypeQs returnTypeQ = do
       splitTuples :: [Type] -> Q ([Type], [Pat], [Exp])
       splitTuples ts = do
         let f :: Type -> Q (Seq Type, Pat, Seq Exp)
-            f x@(AppT _ _) = maybe (d x) (\q -> q >>= \(ts, ps, es) -> return (ts, TupP (toList ps), es)) (g 0 x)
+            f x@(AppT _ _) = maybe (d x) (\q -> q >>= \(ts, ps, es) -> return (ts, TupP (LLVM.Prelude.toList ps), es)) (g 0 x)
             f x = d x
             g :: Int -> Type -> Maybe (Q (Seq Type, Seq Pat, Seq Exp))
             g n (TupleT m) | m == n = return (return (Seq.empty, Seq.empty, Seq.empty))
@@ -46,7 +46,7 @@ foreignDecl cName hName argTypeQs returnTypeQ = do
               n <- newName "v"
               return (Seq.singleton x, VarP n, Seq.singleton (VarE n))
             seqsToList :: [Seq a] -> [a]
-            seqsToList = toList . foldr (><) Seq.empty
+            seqsToList = LLVM.Prelude.toList . foldr (><) Seq.empty
                 
         (tss, ps, ess) <- liftM unzip3 . mapM f $ ts
         return (seqsToList tss, ps, seqsToList ess)
